@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCyberBackground();
 
     // API Configuration
-    const API_BASE_URL = window.location.port === '8080' || window.location.protocol === 'http:'
+    const API_BASE_URL = window.location.protocol.startsWith('http')
         ? `${window.location.origin}/api/records`
         : 'http://localhost:8080/api/records';
 
