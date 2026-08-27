@@ -69,19 +69,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /**
-     * Fetch All Records from Backend
+     * Helper: Calculate Precision Age Client-Side (Fallback)
+     */
+    function calculateAgeJS(dobString) {
+        const dobParts = dobString.split('-').map(Number);
+        const birthDate = new Date(dobParts[0], dobParts[1] - 1, dobParts[2]);
+        const today = new Date();
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+            months--;
+            const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += prevMonth.getDate();
+        }
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        return `${years} Years, ${months} Months, ${days} Days`;
+    }
+
+    /**
+     * Fetch All Records from Backend or Local Storage
      */
     async function fetchRecords() {
+        hideGlobalError();
         try {
             const response = await fetch(API_BASE_URL);
-            if (!response.ok) throw new Error('Failed to load database records.');
+            if (!response.ok) throw new Error('Backend unavailable');
             const data = await response.json();
-            recordsList = data;
-            renderRecordsTable(recordsList);
+            if (Array.isArray(data)) {
+                recordsList = data;
+                renderRecordsTable(recordsList);
+                return;
+            }
         } catch (err) {
-            console.error('Fetch error:', err);
-            showGlobalError('Could not connect to database server. Please check your backend startup.');
+            console.warn('API fetch unvailable, using local storage session:', err);
         }
+
+        // Fallback to Local Storage
+        try {
+            const localData = localStorage.getItem('aeterna_records');
+            recordsList = localData ? JSON.parse(localData) : [];
+        } catch (e) {
+            recordsList = [];
+        }
+        renderRecordsTable(recordsList);
     }
 
     /**
@@ -129,6 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
             dob: dobValue
         };
 
+        let createdRecord = null;
+
         try {
             const response = await fetch(API_BASE_URL, {
                 method: 'POST',
@@ -136,30 +175,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify(payload)
             });
 
-            if (!response.ok) {
-                const errorData = await response.json().catch(() => ({}));
-                if (errorData.fieldErrors) {
-                    if (errorData.fieldErrors.name) showFieldError(inputFullName, nameError, errorData.fieldErrors.name);
-                    if (errorData.fieldErrors.dob) showFieldError(inputDob, dobError, errorData.fieldErrors.dob);
-                }
-                throw new Error(errorData.message || 'Failed to submit record.');
+            if (response.ok) {
+                createdRecord = await response.json();
             }
+        } catch (netErr) {
+            console.warn('API submission failed, computing locally:', netErr);
+        }
 
-            const createdRecord = await response.json();
+        // Fallback to instant client-side calculation if API fails/tunnels
+        if (!createdRecord) {
+            const ageString = calculateAgeJS(dobValue);
+            createdRecord = {
+                id: Date.now(),
+                name: nameValue,
+                dob: dobValue,
+                calculatedAge: ageString,
+                createdTimestamp: new Date().toISOString()
+            };
+        }
 
+        try {
             // Update Top Left Panel ("Your Details")
             renderResultDetails(createdRecord.name, createdRecord.dob, createdRecord.calculatedAge);
 
-            // Prepend new record to list
+            // Prepend new record to list and update Local Storage
             recordsList.unshift(createdRecord);
+            try { localStorage.setItem('aeterna_records', JSON.stringify(recordsList)); } catch (e) {}
             renderRecordsTable(recordsList, createdRecord.id);
 
             // Reset Input Form
             ageForm.reset();
-
         } catch (err) {
-            console.error('Submission error:', err);
-            showGlobalError(err.message || 'An unexpected error occurred.');
+            console.error('Render error:', err);
         } finally {
             setSubmittingState(false);
         }
