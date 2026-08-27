@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/age-calculator-app/frontend/index.html" },
+    { "source": "/styles.css", "destination": "/age-calculator-app/frontend/styles.css" },
+    { "source": "/app.js", "destination": "/age-calculator-app/frontend/app.js" },
+    { "source": "/(.*)", "destination": "/age-calculator-app/frontend/$1" }
+  ]
+}
