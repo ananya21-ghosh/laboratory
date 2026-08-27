@@ -1,0 +1,22 @@
+# Tool dependencies and archives
+tools/
+mvn.zip
+
+# Build targets and binaries
+**/target/
+*.class
+*.jar
+*.war
+
+# Database files
+**/data/
+*.db
+
+# Logs & temp
+*.log
+.DS_Store
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/

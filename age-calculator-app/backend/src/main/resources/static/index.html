@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator & Personal Record Registry</title>
+    <meta name="description" content="Precision chronological age calculator and personal registry database with a modern human-centric interface.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Living Animated Cyber Haze Background Canvas -->
+    <div class="aurora-container" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- Main Layout Container -->
+        <main class="app-container">
+            <!-- Top Section: 2-Column Grid (Left: Your Details Summary | Right: Age Calculator Form) -->
+            <section class="top-grid">
+                <!-- Top Left: Your Details Premium Summary Card -->
+                <div class="glass-card panel-result-summary" id="resultCardPanel">
+                    <div class="card-header">
+                        <div class="header-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="header-titles">
+                            <h2>Your Details</h2>
+                            <p class="subtitle">Personal chronology & calculated breakdown</p>
+                        </div>
+                    </div>
+
+                    <!-- Details Hero Card -->
+                    <div id="resultCard" class="result-details-card">
+                        <!-- Profile Header Badge -->
+                        <div class="user-profile-badge">
+                            <div class="avatar-circle" id="userAvatar">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="user-meta">
+                                <span class="meta-label">REGISTERED USER</span>
+                                <h3 class="user-name-display" id="resultName">Enter Details Below</h3>
+                            </div>
+                        </div>
+
+                        <!-- Data Fields Grid -->
+                        <div class="details-data-grid">
+                            <div class="detail-box">
+                                <div class="detail-box-header">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    <span>Date of Birth</span>
+                                </div>
+                                <div class="detail-box-value" id="resultDobFormatted">—</div>
+                            </div>
+
+                            <div class="detail-box highlight-box">
+                                <div class="detail-box-header">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    <span>Calculated Age</span>
+                                </div>
+                                <div class="detail-box-value age-glow-text" id="resultAgeDisplay">0 Years, 0 Months, 0 Days</div>
+                            </div>
+                        </div>
+
+                        <!-- Chronology Metric Counters -->
+                        <div class="result-breakdown" id="resultBreakdown">
+                            <div class="stat-card">
+                                <div class="stat-value-glow" id="statYears">0</div>
+                                <div class="stat-label-sub">YEARS</div>
+                            </div>
+                            <div class="stat-sep">:</div>
+                            <div class="stat-card">
+                                <div class="stat-value-glow" id="statMonths">0</div>
+                                <div class="stat-label-sub">MONTHS</div>
+                            </div>
+                            <div class="stat-sep">:</div>
+                            <div class="stat-card">
+                                <div class="stat-value-glow" id="statDays">0</div>
+                                <div class="stat-label-sub">DAYS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Right: Age Calculator Form -->
+                <div class="glass-card panel-calculator">
+                    <div class="card-header">
+                        <div class="header-icon cyan-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                            </svg>
+                        </div>
+                        <div class="header-titles">
+                            <h2>Age Calculator</h2>
+                            <p class="subtitle">Compute precision age & archive entry</p>
+                        </div>
+                    </div>
+
+                    <form id="ageForm" class="calculator-form" novalidate>
+                        <!-- Global Error Banner -->
+                        <div id="formGlobalError" class="error-banner hidden" role="alert">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span id="globalErrorMessage">An error occurred while processing your record.</span>
+                        </div>
+
+                        <!-- Full Name Input -->
+                        <div class="input-group">
+                            <label for="fullName">Full Name <span class="required-star">*</span></label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="name" 
+                                    placeholder="e.g. Alexandra Chen" 
+                                    autocomplete="off"
+                                    required
+                                    minlength="2"
+                                    maxlength="100"
+                                >
+                            </div>
+                            <span class="field-error-text" id="nameError"></span>
+                        </div>
+
+                        <!-- Date of Birth Input -->
+                        <div class="input-group">
+                            <label for="dob">Date of Birth <span class="required-star">*</span></label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                <input 
+                                    type="date" 
+                                    id="dob" 
+                                    name="dob" 
+                                    required
+                                >
+                            </div>
+                            <span class="field-error-text" id="dobError"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" id="btnSubmit" class="btn btn-primary">
+                                <span class="btn-spinner hidden" id="btnSpinner" aria-hidden="true"></span>
+                                <svg class="btn-icon" id="btnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                                <span id="btnText">Calculate Age & Save Record</span>
+                            </button>
+
+                            <button type="button" id="btnReset" class="btn btn-secondary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                </svg>
+                                Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Bottom Section: Total Database Directory (Full Width Table) -->
+            <section class="glass-card panel-directory">
+                <div class="directory-header">
+                    <div class="directory-title-area">
+                        <div class="header-icon blue-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Personal Records Database</h2>
+                            <p class="subtitle">Persisted database archive stored locally in H2 engine</p>
+                        </div>
+                    </div>
+                    <div class="records-count-chip">
+                        <span id="recordsCounter" class="count-number">0</span>
+                        <span class="count-label">Entries</span>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container">
+                    <table class="records-table" id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 8%;">S.No.</th>
+                                <th scope="col" style="width: 26%;">Full Name</th>
+                                <th scope="col" style="width: 18%;">Date of Birth</th>
+                                <th scope="col" style="width: 24%;">Calculated Age</th>
+                                <th scope="col" style="width: 16%;">Saved On</th>
+                                <th scope="col" style="width: 8%; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTbody">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State Placeholder -->
+                    <div id="emptyState" class="empty-state-wrapper">
+                        <div class="empty-illustration">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3>No Database Entries Found</h3>
+                        <p>Calculate your age above to store your first entry in the registry.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Soft Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div class="modal-icon danger">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        <line x1="10" y1="11" x2="10" y2="17"/>
+                        <line x1="14" y1="11" x2="14" y2="17"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="modalTitle">Delete Record?</h3>
+                    <p class="subtitle">This action cannot be undone.</p>
+                </div>
+            </div>
+            <p class="modal-body">
+                Are you sure you want to delete the record for <strong id="deleteTargetName">User</strong>?
+            </p>
+            <div class="modal-actions">
+                <button type="button" id="btnCancelDelete" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="btnConfirmDelete" class="btn btn-danger">
+                    <span class="btn-spinner hidden" id="deleteSpinner"></span>
+                    <span>Delete Record</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
